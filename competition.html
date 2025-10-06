@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Momentum Aardklop Competition</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      padding: 40px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 16px;
+    }
+    #successMessage {
+      display: none;
+      color: green;
+      text-align: center;
+      font-weight: bold;
+    }
+    #successMessage.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center;">Momentum Aardklop Competition Entry Form</h2>
+
+  <form id="competitionForm">
+    <label>First Name</label>
+    <input type="text" name="First Name" required>
+
+    <label>Surname</label>
+    <input type="text" name="Surname" required>
+
+    <label>Email</label>
+    <input type="email" name="Email" required>
+
+    <label>Phone</label>
+    <input type="tel" name="Phone" required>
+
+    <button type="submit">Submit Entry</button>
+  </form>
+
+  <p id="successMessage">✅ Your entry has been submitted successfully!</p>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyosm55G1-W7bZKLHKeQuhQPRL_YdTZUzi1zjOECODdWHdosMAraDkMw4DlAg1qnUh1/exec";
+
+    document.getElementById('competitionForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      const form = e.target;
+      const formData = new FormData(form);
+
+      fetch(scriptURL, { method: 'POST', body: formData })
+        .then(response => {
+          if (response.ok) {
+            document.getElementById('successMessage').classList.add('show');
+            form.reset();
+            setTimeout(() => {
+              document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+          } else {
+            alert("There was an error submitting your entry. Please try again.");
+          }
+        })
+        .catch(error => alert("Error! " + error.message));
+    });
+  </script>
+
+</body>
+</html>
